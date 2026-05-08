@@ -168,6 +168,53 @@
             </table>
         </div>
         
+        <!-- Come Be My Follower Book Study -->
+        <div class="study-card" style="border-color:#e10600; margin-top:25px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
+                <span style="font-size:1.5rem;">&#128214;</span>
+                <div>
+                    <h3 style="margin:0; color:#e10600;">Come Be My Follower</h3>
+                    <p style="margin:2px 0 0 0; font-size:0.8rem; color:#888;">Chapter CF_CURRENT_CHAPTER of CF_TOTAL_CHAPTERS &#8226; CF_COMPLETED chapters completed</p>
+                </div>
+            </div>
+            
+            <div style="background:#e10600; color:#fff; border-radius:6px; padding:4px 12px; display:inline-block; font-size:0.8rem; font-weight:600; margin-bottom:12px;">
+                &#128197; Today: CF_CYCLE_LABEL
+            </div>
+            
+            <h4 style="color:#e10600; margin:8px 0;">&#128205; Chapter CF_CURRENT_CHAPTER: CF_CHAPTER_TITLE</h4>
+            
+            <div style="background:#1a1a1a; border-radius:6px; padding:12px; margin:10px 0; border:1px solid #333;">
+                <p style="margin:0; color:#ccc; font-size:0.9rem; line-height:1.5;">CF_CHAPTER_SUMMARY</p>
+                <p style="margin:8px 0 0 0; color:#888; font-size:0.85rem;">&#128214; Key Verses: CF_KEY_VERSES</p>
+            </div>
+            
+            <div style="margin:12px 0;">
+                <a href="CF_CHAPTER_URL" target="_blank" style="color:#e10600; font-size:0.9rem;">&#128279; Read Chapter CF_CURRENT_CHAPTER online &rarr;</a>
+            </div>
+            
+            <div style="background:#1a1a1a; border-radius:6px; padding:12px; margin:10px 0; border:1px solid #333;">
+                <h4 style="color:#e10600; margin:0 0 8px 0; font-size:0.9rem;">&#128221; Weekly Study Log (Mon-Fri)</h4>
+                <p style="color:#888; font-size:0.85rem; margin:0 0 8px 0;">
+                    <strong>Mon:</strong> Read the chapter &#8226; <strong>Tue-Fri:</strong> 4-question meditation
+                </p>
+                <div class="study-card" style="margin:0; padding:8px; border:1px solid #333;">
+                    <p style="margin:0; font-size:0.8rem; color:#aaa;"><span class="q">1.</span> <strong>What Does This Tell Me About Jehovah?</strong></p>
+                    <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">2.</span> <strong>What Can I Learn From This Account?</strong></p>
+                    <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">3.</span> <strong>Context &amp; Those Present</strong></p>
+                    <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">4.</span> <strong>How Can I Apply It?</strong></p>
+                </div>
+                <table class="study-table">
+                    <thead>
+                        <tr><th class="day-col">Day</th><th class="passage-col">Note</th><th class="insight-col">Focus</th></tr>
+                    </thead>
+                    <tbody>
+                        CF_STUDY_ROWS
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
         <div class="study-card">
             <h3>&#129534; Growth &amp; Balance Protocol</h3>
             <p><strong>Daily Process:</strong> Before starting work, spend time on the spiritual block. Read the passage, work through the 4 questions, and log your thoughts.</p>
@@ -192,6 +239,29 @@
         <div class="modal-actions">
             <button class="btn" onclick="closeStudyModal()">Cancel</button>
             <button class="btn btn-green" onclick="saveStudyEntry()">&#128050; Save</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="cf-modal">
+    <div class="modal-content">
+        <h2 id="cf-modal-day-title">CF Study Entry</h2>
+        <div style="background:#1a1a1a; border-radius:6px; padding:10px; border:1px solid #333; margin-bottom:12px;">
+            <p style="margin:0; font-size:0.8rem; color:#aaa;"><span class="q">1.</span> <strong>What Does This Tell Me About Jehovah?</strong></p>
+            <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">2.</span> <strong>What Can I Learn From This Account?</strong></p>
+            <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">3.</span> <strong>Context &amp; Those Present</strong></p>
+            <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">4.</span> <strong>How Can I Apply It?</strong></p>
+        </div>
+        <label for="cf-modal-note">Your Reflection / Key Points</label>
+        <textarea id="cf-modal-note" placeholder="What stood out to you from this chapter/meditation?"></textarea>
+        <label for="cf-modal-focus">Focus of Today's Meditation</label>
+        <input type="text" id="cf-modal-focus" placeholder="e.g. Jesus' humility, obedience, compassion...">
+        <div style="margin-top:12px;">
+            <label><input type="checkbox" id="cf-modal-completed"> Mark as completed for the day</label>
+        </div>
+        <div class="modal-actions">
+            <button class="btn" onclick="closeCfModal()">Cancel</button>
+            <button class="btn btn-green" onclick="saveCfEntry()">&#128050; Save</button>
         </div>
     </div>
 </div>
@@ -268,6 +338,37 @@ function saveStudyEntry() {
             insight: document.getElementById('modal-insight').value.trim(),
             application: document.getElementById('modal-application').value.trim(),
             completed: document.getElementById('modal-completed').checked
+        })
+    })
+    .then(r => r.json())
+    .then(d => { if (d.success) location.reload(); })
+    .catch(() => location.reload());
+}
+
+let currentCfDay = null;
+
+function openCfEntry(day) {
+    currentCfDay = day;
+    document.getElementById('cf-modal-day-title').textContent = '\U0001F4D6 ' + day + ' CF Study Entry';
+    document.getElementById('cf-modal-note').value = '';
+    document.getElementById('cf-modal-focus').value = '';
+    document.getElementById('cf-modal-completed').checked = false;
+    document.getElementById('cf-modal').classList.add('active');
+}
+
+function closeCfModal() {
+    document.getElementById('cf-modal').classList.remove('active');
+}
+
+function saveCfEntry() {
+    fetch('/cf-entry', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            day: currentCfDay,
+            note: document.getElementById('cf-modal-note').value.trim(),
+            focus: document.getElementById('cf-modal-focus').value.trim(),
+            completed: document.getElementById('cf-modal-completed').checked
         })
     })
     .then(r => r.json())

@@ -32,7 +32,93 @@ class BalanceApp:
         self.spanish_data = self._load_spanish_data()
         self.phrases = self._build_chinese_phrases()
         self.study_log = self.load_study_log()
+        self.cf_chapters = self._build_cf_chapters()
+        self.cf_progress = self.load_cf_progress()
         self._fetch_jw_content()
+    def _build_cf_chapters(self):
+        """Come Be My Follower book - 18 chapters"""
+        return [
+            {"num": 1, "title": "\u201cBe My Follower\u201d\u2014What Did Jesus Mean?", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007041",
+             "summary": "Jesus' invitation to follow him is for everyone. The wealthy young ruler turned it down because he loved his possessions more. True discipleship requires whole-souled love and self-sacrifice.",
+             "key_verses": "Mark 10:21; Luke 9:23"},
+            {"num": 2, "title": "\u201cThe Way and the Truth and the Life\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007042",
+             "summary": "Jesus is the only way to Jehovah. He is the embodiment of truth and the source of everlasting life. Following him means walking in his footsteps.",
+             "key_verses": "John 14:6"},
+            {"num": 3, "title": "\u201cI Am . . . Lowly in Heart\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007044",
+             "summary": "Jesus' humility was not weakness but strength. He washed his disciples' feet, associated with lowly people, and submitted completely to his Father's will.",
+             "key_verses": "Matthew 11:28-30; John 13:3-5"},
+            {"num": 4, "title": "\u201cLook! The Lion of the Tribe of Judah\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007045",
+             "summary": "Jesus combined lion-like courage with lamb-like gentleness. He fearlessly exposed hypocrisy and faced death, yet showed tender compassion to the downtrodden.",
+             "key_verses": "Revelation 5:5"},
+            {"num": 5, "title": "\u201cAll the Treasures of Wisdom\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007046",
+             "summary": "Jesus possessed divine wisdom\u2014he knew when to speak, when to stay silent, and how to answer trick questions. His wisdom came from his close relationship with Jehovah.",
+             "key_verses": "Colossians 2:3; Matthew 22:15-22"},
+            {"num": 6, "title": "\u201cHe Learned Obedience\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007047",
+             "summary": "Even Jesus, as a perfect Son, learned obedience through suffering. His submission to Jehovah's will, even in Gethsemane and on the cross, sets the ultimate example.",
+             "key_verses": "Hebrews 5:8; Luke 22:42"},
+            {"num": 7, "title": "\u201cConsider Closely the One Who Has Endured\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007048",
+             "summary": "Jesus endured immense suffering\u2014betrayal, mockery, torture, and a painful death. By meditating on his endurance, we gain strength to face our own trials.",
+             "key_verses": "Hebrews 12:2-3"},
+            {"num": 8, "title": "\u201cFor This I Was Sent\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007050",
+             "summary": "Jesus was single-minded in his commission to preach the Kingdom. He never let distractions or opposition sidetrack him from his God-given assignment.",
+             "key_verses": "Luke 4:43; Mark 1:38"},
+            {"num": 9, "title": "\u201cGo . . . and Make Disciples\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007051",
+             "summary": "Jesus trained his disciples to continue his work. He taught by example, gave practical instructions, and assured them of his support. The disciple-making work continues today.",
+             "key_verses": "Matthew 28:19-20"},
+            {"num": 10, "title": "\u201cIt Is Written\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007052",
+             "summary": "Jesus used Scripture to resist temptation and teach truth. He knew the Bible thoroughly, quoted it accurately, and applied it practically in every situation.",
+             "key_verses": "Matthew 4:4, 7, 10"},
+            {"num": 11, "title": "\u201cNever Has Any Man Spoken Like This\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007053",
+             "summary": "Jesus was a master teacher who used simple illustrations, powerful questions, and everyday objects to convey deep spiritual truths. His message was clear, memorable, and heart-touching.",
+             "key_verses": "John 7:46; Matthew 7:28-29"},
+            {"num": 12, "title": "\u201cWithout an Illustration He Would Not Speak to Them\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007054",
+             "summary": "Jesus used parables to teach profound lessons. Stories about lost sheep, seeds, and generous fathers revealed the heart of Jehovah and exposed the motives of listeners.",
+             "key_verses": "Matthew 13:34-35"},
+            {"num": 13, "title": "\u201cI Love the Father\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007056",
+             "summary": "Jesus' entire life was motivated by love for his Father. This love was not sentimental but practical\u2014it moved him to obey, to serve, and to sacrifice.",
+             "key_verses": "John 14:31"},
+            {"num": 14, "title": "\u201cLarge Crowds Approached Him\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007057",
+             "summary": "Jesus was approachable. Despite his heavy workload and constant demands, he welcomed people\u2014children, sinners, the sick, and the outcast. No one was too insignificant for his attention.",
+             "key_verses": "Mark 10:13-16"},
+            {"num": 15, "title": "\u201cMoved With Pity\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007058",
+             "summary": "Jesus' compassion was not just feeling but action. He healed the sick, fed the hungry, and comforted the grieving. His pity moved him to intervene in people's suffering.",
+             "key_verses": "Matthew 9:36; 14:14"},
+            {"num": 16, "title": "\u201cJesus . . . Loved Them to the End\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007059",
+             "summary": "Jesus' love was enduring and unconditional. Even knowing Judas would betray him and Peter would deny him, he loved them. His love did not waver in the face of human weakness.",
+             "key_verses": "John 13:1"},
+            {"num": 17, "title": "\u201cNo One Has Love Greater Than This\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007060",
+             "summary": "Jesus demonstrated the greatest love by laying down his life for his friends. His sacrificial death is the ultimate example of love and the basis for our salvation.",
+             "key_verses": "John 15:13"},
+            {"num": 18, "title": "\u201cContinue Following Me\u201d", "url": "https://wol.jw.org/en/wol/d/r1/lp-e/1102007061",
+             "summary": "The invitation to follow Jesus continues. Despite challenges, persecution, and worldly distractions, those who endure will receive the crown of life. The race is worth running.",
+             "key_verses": "John 21:19; Revelation 2:10"}
+        ]
+
+    def load_cf_progress(self):
+        """Load Come Be My Follower study progress"""
+        try:
+            path = os.path.join(self.data_dir, "cf_progress.json")
+            if os.path.exists(path):
+                with open(path, "r") as f:
+                    return json.load(f)
+        except:
+            pass
+        return {
+            "current_chapter": 1,
+            "cycle_day": 0,  # 0=Monday(read), 1-4=Tue-Fri(4Q review)
+            "completed_chapters": [],
+            "daily_entries": {}
+        }
+
+    def save_cf_progress(self):
+        """Save Come Be My Follower study progress"""
+        try:
+            path = os.path.join(self.data_dir, "cf_progress.json")
+            with open(path, "w") as f:
+                json.dump(self.cf_progress, f)
+        except:
+            pass
+
     def _build_chinese_phrases(self):
         return {
         "greetings": {
@@ -911,6 +997,42 @@ class BalanceApp:
         html = html.replace("COMPLETED_PCT", str(completed_pct))
         html = html.replace("STUDY_ROWS", study_rows)
         
+        # CF Book integration
+        cf = self.cf_progress
+        chapters = self.cf_chapters
+        curr = cf.get("current_chapter", 1)
+        cyc = cf.get("cycle_day", 0)
+        ch = chapters[curr - 1]
+        cycle_labels = ["Read", "4Q Review Day 1", "4Q Review Day 2", "4Q Review Day 3", "4Q Review Day 4"]
+        
+        html = html.replace("CF_CURRENT_CHAPTER", str(curr))
+        html = html.replace("CF_TOTAL_CHAPTERS", str(len(chapters)))
+        html = html.replace("CF_CHAPTER_TITLE", ch["title"])
+        html = html.replace("CF_CHAPTER_SUMMARY", ch["summary"])
+        html = html.replace("CF_KEY_VERSES", ch["key_verses"])
+        html = html.replace("CF_CYCLE_LABEL", cycle_labels[cyc])
+        html = html.replace("CF_CHAPTER_URL", ch["url"])
+        html = html.replace("CF_COMPLETED", str(len(cf.get("completed_chapters", []))))
+        
+        # Build CF daily table rows
+        cf_week_days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+        cf_rows = ""
+        for d in cf_week_days:
+            entry = cf.get("daily_entries", {}).get(d, {})
+            done = entry.get("completed", False)
+            icon = "\u2705" if done else "\u2B1C"
+            rc = 'class="study-done"' if done else ""
+            note = entry.get("note", "")
+            cf_rows += (
+                '<tr {} onclick="openCfEntry(\'{}\')">'
+                '<td class="day-col">{} {}</td>'
+                '<td class="passage-col">{}</td>'
+                '<td class="insight-col">{}</td></tr>'
+            ).format(rc, d, icon, d,
+                     note[:60] + "..." if len(note) > 60 else (note if note else "\u2014"),
+                     entry.get("focus", "\u2014"))
+        html = html.replace("CF_STUDY_ROWS", cf_rows)
+        
         return html
     def _build_categories_html(self, active_phrases, learned_list):
         """Build the category grid HTML"""
@@ -1065,6 +1187,17 @@ class BalanceApp:
                     self._json({"progress": AppHandler.app.progress})
                 elif self.path == "/study-log":
                     self._json({"success": True, "log": AppHandler.app.study_log})
+                elif self.path == "/cf-progress":
+                    self._json({"success": True, "progress": AppHandler.app.cf_progress})
+                elif self.path.startswith("/cf-chapter"):
+                    from urllib.parse import parse_qs, urlparse
+                    qs = parse_qs(urlparse(self.path).query)
+                    n = int(qs.get("n", [1])[0])
+                    chapters = AppHandler.app.cf_chapters
+                    if 1 <= n <= len(chapters):
+                        self._json({"success": True, "chapter": chapters[n-1], "total": len(chapters)})
+                    else:
+                        self._json({"success": False, "error": "Invalid chapter number"})
                 else:
                     html = AppHandler.app.generate_html()
                     self.send_response(200)
@@ -1094,6 +1227,48 @@ class BalanceApp:
                             self._json({"success": False, "error": "Missing day"})
                     else:
                         self._json({"success": False})
+                elif self.path.startswith("/cf-entry"):
+                    length = int(self.headers.get("Content-Length", 0))
+                    if length > 0:
+                        body = self.rfile.read(length).decode("utf-8")
+                        data = json.loads(body)
+                        app = AppHandler.app
+                        day = data.get("day")
+                        if day:
+                            app.cf_progress.setdefault("daily_entries", {})[day] = {
+                                "note": data.get("note", ""),
+                                "focus": data.get("focus", ""),
+                                "completed": data.get("completed", False)
+                            }
+                            app.save_cf_progress()
+                            self._json({"success": True})
+                        else:
+                            self._json({"success": False, "error": "Missing day"})
+                    else:
+                        self._json({"success": False})
+                elif self.path.startswith("/cf-advance"):
+                    """Advance to next chapter on Monday"""
+                    app = AppHandler.app
+                    curr = app.cf_progress.get("current_chapter", 1)
+                    completed = app.cf_progress.get("completed_chapters", [])
+                    if curr not in completed:
+                        completed.append(curr)
+                    app.cf_progress["completed_chapters"] = completed
+                    app.cf_progress["current_chapter"] = curr + 1
+                    app.cf_progress["cycle_day"] = 0
+                    app.cf_progress["daily_entries"] = {}
+                    app.save_cf_progress()
+                    self._json({"success": True, "new_chapter": curr + 1})
+                elif self.path.startswith("/cf-set-cycle"):
+                    """Set the cycle day (0=read, 1-4=review)"""
+                    length = int(self.headers.get("Content-Length", 0))
+                    if length > 0:
+                        body = self.rfile.read(length).decode("utf-8")
+                        data = json.loads(body)
+                        app = AppHandler.app
+                        app.cf_progress["cycle_day"] = int(data.get("cycle_day", 0))
+                        app.save_cf_progress()
+                        self._json({"success": True})
                 else:
                     self._json({"success": False, "error": "Unknown endpoint"})
             
@@ -1117,7 +1292,9 @@ class BalanceApp:
         print("  \u2022 \U0001f1ea\U0001f1f8 Spanish: 50 phrases")
         print("  \u2022 Switch between languages anytime")
         print("  \u2022 Separate progress tracking per language")
-        print("  \u2022 \U0001f54a\ufe0f Study program: Isaiah 58-59")
+        ch = self.cf_chapters[self.cf_progress.get("current_chapter", 1) - 1]
+        print("  \u2022 \U0001f54a\ufe0f Come Be My Follower: Ch." + str(ch["num"]) + " \u2014 " + ch["title"])
+        print("  \u2022 Mon=Read | Tue-Fri=4Q Meditation | 18 chapters total")
         print("  \u2022 Daily study log with 4-question method")
         print("  \u2022 Interactive learning with search & reveal")
         print("  \u2022 Daily streak tracking")
