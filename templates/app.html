@@ -108,9 +108,9 @@
         
         <div class="search-box"><input type="text" class="search-input" id="searchInput" placeholder="Search phrases..." oninput="filterPhrases()"></div>
         
-        <div class="spiritual-block">
-            <h2>&#128074;&#65039; Daily Text</h2>
-            <p>DAILY_TEXT</p>
+        <div class="spiritual-block" style="cursor:pointer;" onclick="switchTab('study')">
+            <h2>&#128214; Come Be My Follower</h2>
+            <p>Ch. DAILY_TEXT &#8226; Tap to open study tab</p>
         </div>
         
         <div class="age-focus">
@@ -135,54 +135,22 @@
 
     <div class="tab-content" id="tab-study">
         <div class="study-header">
-            <h1>&#128074;&#65039; Weekly Bible Study</h1>
-            <p class="subtitle">WEEK_START to WEEK_END &#8226; Isaiah 58-59</p>
+            <h1>&#128214; Come Be My Follower</h1>
+            <p class="subtitle">Week CF_CURRENT_CHAPTER of CF_TOTAL_WEEKS &#8226; CF_COMPLETED chapters completed</p>
         </div>
         
-        <div class="progress-text" style="margin-bottom:15px;">&#128203; COMPLETED_DAYS/7 days completed</div>
+        <div class="progress-text" style="margin-bottom:15px;">&#128203; Week CF_CURRENT_CHAPTER of CF_TOTAL_WEEKS</div>
         <div class="progress-bar" style="height:6px; max-width:100%;">
-            <div class="progress-fill" style="width:COMPLETED_PCT%;"></div>
+            <div class="progress-fill" style="width:0%;"></div>
         </div>
         
-        <div class="study-card">
-            <h3>&#128214; This Week's Passage: Isaiah 58-59</h3>
-            <p><strong>Theme:</strong> True Worship, Fasting, and Jehovah's Salvation</p>
-            <p><strong>Key Verse:</strong> Isaiah 58:6-7</p>
-            <h3 style="margin-top:15px;">&#10067; Study Questions</h3>
-            <p><span class="q">1.</span> <strong>What Does This Text Tell Me About Jehovah?</strong><br>What do we learn about Jehovah's view of true religion from Isaiah 58?</p>
-            <p><span class="q">2.</span> <strong>How Can I Apply These Principles?</strong><br>What kind of "fast" does Jehovah accept?</p>
-            <p><span class="q">3.</span> <strong>What Example Does This Set for Christians?</strong><br>How did Jesus embody the principles of Isaiah 58?</p>
-            <p><span class="q">4.</span> <strong>How Does This Strengthen My Hope?</strong><br>How does Isaiah 59 point forward to the Messiah?</p>
-        </div>
-        
-        <div class="study-card">
-            <h3>&#128202; Daily Study Log</h3>
-            <p>Tap any day to record your study notes and mark it complete:</p>
-            <table class="study-table">
-                <thead>
-                    <tr><th class="day-col">Day</th><th class="passage-col">Passage</th><th class="insight-col">Insight</th><th class="apply-col">Application</th></tr>
-                </thead>
-                <tbody>
-                    STUDY_ROWS
-                </tbody>
-            </table>
-        </div>
-        
-        <!-- Come Be My Follower Book Study -->
-        <div class="study-card" style="border-color:#e10600; margin-top:25px;">
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px;">
-                <span style="font-size:1.5rem;">&#128214;</span>
-                <div>
-                    <h3 style="margin:0; color:#e10600;">Come Be My Follower</h3>
-                    <p style="margin:2px 0 0 0; font-size:0.8rem; color:#888;">Chapter CF_CURRENT_CHAPTER of CF_TOTAL_CHAPTERS &#8226; CF_COMPLETED chapters completed</p>
-                </div>
+        <div class="study-card" style="border-color:#e10600;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+                <span style="background:#e10600; color:#fff; border-radius:6px; padding:2px 10px; font-size:0.8rem; font-weight:700;">CF_CYCLE_LABEL</span>
+                <span style="color:#888; font-size:0.85rem;">&#8226; Mon-Fri rhythm</span>
             </div>
             
-            <div style="background:#e10600; color:#fff; border-radius:6px; padding:4px 12px; display:inline-block; font-size:0.8rem; font-weight:600; margin-bottom:12px;">
-                &#128197; Today: CF_CYCLE_LABEL
-            </div>
-            
-            <h4 style="color:#e10600; margin:8px 0;">&#128205; Chapter CF_CURRENT_CHAPTER: CF_CHAPTER_TITLE</h4>
+            <h3 style="color:#e10600; margin:8px 0;">&#128205; Chapter CF_CURRENT_CHAPTER: CF_CHAPTER_TITLE</h3>
             
             <div style="background:#1a1a1a; border-radius:6px; padding:12px; margin:10px 0; border:1px solid #333;">
                 <p style="margin:0; color:#ccc; font-size:0.9rem; line-height:1.5;">CF_CHAPTER_SUMMARY</p>
@@ -193,69 +161,52 @@
                 <a href="CF_CHAPTER_URL" target="_blank" style="color:#e10600; font-size:0.9rem;">&#128279; Read Chapter CF_CURRENT_CHAPTER online &rarr;</a>
             </div>
             
-            <div style="background:#1a1a1a; border-radius:6px; padding:12px; margin:10px 0; border:1px solid #333;">
-                <h4 style="color:#e10600; margin:0 0 8px 0; font-size:0.9rem;">&#128221; Weekly Study Log (Mon-Fri)</h4>
-                <p style="color:#888; font-size:0.85rem; margin:0 0 8px 0;">
-                    <strong>Mon:</strong> Read the chapter &#8226; <strong>Tue-Fri:</strong> 4-question meditation
-                </p>
-                <div class="study-card" style="margin:0; padding:8px; border:1px solid #333;">
-                    <p style="margin:0; font-size:0.8rem; color:#aaa;"><span class="q">1.</span> <strong>What Does This Tell Me About Jehovah?</strong></p>
-                    <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">2.</span> <strong>What Can I Learn From This Account?</strong></p>
-                    <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">3.</span> <strong>Context &amp; Those Present</strong></p>
-                    <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">4.</span> <strong>How Can I Apply It?</strong></p>
-                </div>
-                <table class="study-table">
-                    <thead>
-                        <tr><th class="day-col">Day</th><th class="passage-col">Note</th><th class="insight-col">Focus</th></tr>
-                    </thead>
-                    <tbody>
-                        CF_STUDY_ROWS
-                    </tbody>
-                </table>
+            <h4 style="color:#e10600; margin:16px 0 8px 0; font-size:1rem;">&#10067; This Week's Question</h4>
+            <div style="background:#1a1a1a; border-radius:8px; padding:16px; margin:10px 0; border:1px solid #e10600; text-align:center;">
+                <p style="font-size:1.1rem; color:#fff; margin:0; font-weight:600;">"What can I learn from this chapter?"</p>
             </div>
+            
+            <div style="background:#1a1a1a; border-radius:6px; padding:12px; margin:10px 0; border:1px solid #333;">
+                <p style="color:#888; font-size:0.85rem; margin:0 0 6px 0;"><strong>Weekly rhythm:</strong></p>
+                <p style="color:#aaa; font-size:0.85rem; margin:2px 0;"><strong>Mon:</strong> Read the chapter. Ask: What can I learn from this chapter?</p>
+                <p style="color:#aaa; font-size:0.85rem; margin:2px 0;"><strong>Tue:</strong> Meditate. What about Jehovah did I learn from the chapter?</p>
+                <p style="color:#aaa; font-size:0.85rem; margin:2px 0;"><strong>Wed:</strong> Meditate. What quality of Jesus stands out in this chapter?</p>
+                <p style="color:#aaa; font-size:0.85rem; margin:2px 0;"><strong>Thu:</strong> Meditate. How can I apply this in my life?</p>
+                <p style="color:#aaa; font-size:0.85rem; margin:2px 0;"><strong>Fri:</strong> Meditate. How does this strengthen my hope?</p>
+            </div>
+            
+            <h4 style="color:#e10600; margin:16px 0 8px 0; font-size:0.9rem;">&#128221; My Notes (Mon-Fri)</h4>
+            <table class="study-table">
+                <thead>
+                    <tr><th class="day-col">Day</th><th class="passage-col">Notes</th><th class="insight-col">Focus</th></tr>
+                </thead>
+                <tbody>
+                    CF_STUDY_ROWS
+                </tbody>
+            </table>
         </div>
         
         <div class="study-card">
             <h3>&#129534; Growth &amp; Balance Protocol</h3>
-            <p><strong>Daily Process:</strong> Before starting work, spend time on the spiritual block. Read the passage, work through the 4 questions, and log your thoughts.</p>
-            <p><strong>Weekly Review:</strong> At the end of the week, review what you've learned.</p>
+            <p><strong>Daily Process:</strong> Before starting work, spend time on the spiritual block. Read the chapter, ask "What can I learn from this chapter?", and log your thoughts.</p>
+            <p><strong>Weekly Review:</strong> On Friday, reflect on everything you learned from this chapter during the week.</p>
             <p><em>"All work and no play + pray is a dead end." &#8212; Hamede</em></p>
         </div>
     </div>
 </div>
 
-<div class="modal-overlay" id="study-modal">
-    <div class="modal-content">
-        <h2 id="modal-day-title">Study Entry</h2>
-        <label for="modal-passage">Passage Studied</label>
-        <input type="text" id="modal-passage" placeholder="e.g. Isaiah 58:1-5">
-        <label for="modal-insight">Key Insight</label>
-        <textarea id="modal-insight" placeholder="What did you learn about Jehovah from this passage?"></textarea>
-        <label for="modal-application">Personal Application</label>
-        <textarea id="modal-application" placeholder="How can you apply this today?"></textarea>
-        <div style="margin-top:12px;">
-            <label><input type="checkbox" id="modal-completed"> Mark as completed for the day</label>
-        </div>
-        <div class="modal-actions">
-            <button class="btn" onclick="closeStudyModal()">Cancel</button>
-            <button class="btn btn-green" onclick="saveStudyEntry()">&#128050; Save</button>
-        </div>
-    </div>
-</div>
+
 
 <div class="modal-overlay" id="cf-modal">
     <div class="modal-content">
-        <h2 id="cf-modal-day-title">CF Study Entry</h2>
-        <div style="background:#1a1a1a; border-radius:6px; padding:10px; border:1px solid #333; margin-bottom:12px;">
-            <p style="margin:0; font-size:0.8rem; color:#aaa;"><span class="q">1.</span> <strong>What Does This Tell Me About Jehovah?</strong></p>
-            <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">2.</span> <strong>What Can I Learn From This Account?</strong></p>
-            <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">3.</span> <strong>Context &amp; Those Present</strong></p>
-            <p style="margin:4px 0; font-size:0.8rem; color:#aaa;"><span class="q">4.</span> <strong>How Can I Apply It?</strong></p>
+        <h2 id="cf-modal-day-title">Study Notes</h2>
+        <div style="background:#1a1a1a; border-radius:8px; padding:12px; border:1px solid #e10600; margin-bottom:12px; text-align:center;">
+            <p style="margin:0; font-size:0.95rem; color:#e10600; font-weight:600;">"What can I learn from this chapter?"</p>
         </div>
-        <label for="cf-modal-note">Your Reflection / Key Points</label>
-        <textarea id="cf-modal-note" placeholder="What stood out to you from this chapter/meditation?"></textarea>
-        <label for="cf-modal-focus">Focus of Today's Meditation</label>
-        <input type="text" id="cf-modal-focus" placeholder="e.g. Jesus' humility, obedience, compassion...">
+        <label for="cf-modal-note">What did I learn today?</label>
+        <textarea id="cf-modal-note" placeholder="Record what stood out to you from this chapter or meditation..."></textarea>
+        <label for="cf-modal-focus">Today's Focus Area</label>
+        <input type="text" id="cf-modal-focus" placeholder="e.g. Jesus' humility, Jehovah's love, personal application...">
         <div style="margin-top:12px;">
             <label><input type="checkbox" id="cf-modal-completed"> Mark as completed for the day</label>
         </div>
@@ -314,36 +265,7 @@ function toggleLearned(phraseId, btn) {
         });
 }
 
-function openStudyEntry(day) {
-    currentStudyDay = day;
-    document.getElementById('modal-day-title').textContent = '\U0001F4D6 ' + day + ' Study Entry';
-    document.getElementById('modal-passage').value = '';
-    document.getElementById('modal-insight').value = '';
-    document.getElementById('modal-application').value = '';
-    document.getElementById('modal-completed').checked = false;
-    document.getElementById('study-modal').classList.add('active');
-}
 
-function closeStudyModal() {
-    document.getElementById('study-modal').classList.remove('active');
-}
-
-function saveStudyEntry() {
-    fetch('/study-log', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-            day: currentStudyDay,
-            passage: document.getElementById('modal-passage').value.trim(),
-            insight: document.getElementById('modal-insight').value.trim(),
-            application: document.getElementById('modal-application').value.trim(),
-            completed: document.getElementById('modal-completed').checked
-        })
-    })
-    .then(r => r.json())
-    .then(d => { if (d.success) location.reload(); })
-    .catch(() => location.reload());
-}
 
 let currentCfDay = null;
 

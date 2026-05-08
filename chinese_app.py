@@ -34,7 +34,7 @@ class BalanceApp:
         self.study_log = self.load_study_log()
         self.cf_chapters = self._build_cf_chapters()
         self.cf_progress = self.load_cf_progress()
-        self._fetch_jw_content()
+        self._set_current_chapter()
     def _build_cf_chapters(self):
         """Come Be My Follower book - 18 chapters"""
         return [
@@ -834,29 +834,13 @@ class BalanceApp:
 }
     
 
-    def _fetch_jw_content(self):
-        """Fetch daily text from JW.org (non-blocking, thread)"""
-        def fetch():
-            try:
-                socket.setdefaulttimeout(5)
-                req = urllib.request.Request(
-                    "https://www.jw.org/en/",
-                    headers={"User-Agent": "Mozilla/5.0 (Balance App; Growth & Study)"}
-                )
-                with urllib.request.urlopen(req, timeout=5) as resp:
-                    html = resp.read().decode()
-                    texts = re.findall(r'class="[^"]*daily[^"]*"[^>]*>([^<]+)', html, re.I)
-                    if texts:
-                        self.daily_text = texts[0].strip()
-                    verses = re.findall(r'class="[^"]*bible[^"]*"[^>]*>([^<]+)', html, re.I)
-                    if verses and not self.daily_text:
-                        self.daily_text = verses[0].strip()
-            except Exception:
-                pass
-        
-        self.daily_text = "Isaiah 58-59 — This week's Bible reading"
-        t = threading.Thread(target=fetch, daemon=True)
-        t.start()
+    def _set_current_chapter(self):
+        """Set daily_text to current CF chapter number"""
+        try:
+            ch = self.cf_chapters[self.cf_progress.get("current_chapter", 1) - 1]
+            self.daily_text = str(ch["num"])
+        except:
+            self.daily_text = "1"
     
     def _load_spanish_data(self):
         """Load Spanish phrases from data file"""
@@ -944,31 +928,6 @@ class BalanceApp:
             lang_flag = "\U0001f1e8\U0001f1f3"
             lang_display = "Chinese"
         
-        study = self.study_log
-        week_days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-        study_rows = ""
-        for day in week_days:
-            entry = study.get("daily", {}).get(day, {})
-            passage = entry.get("passage", "")
-            insight = entry.get("insight", "")
-            application = entry.get("application", "")
-            completed = entry.get("completed", False)
-            icon = "\u2705" if completed else "\u2B1C"
-            rc = 'class="study-done"' if completed else ""
-            study_rows += (
-                '<tr {} onclick="openStudyEntry(\'"{}\'")">'
-                '<td class="day-col">{} {}</td>'
-                '<td class="passage-col">{}</td>'
-                '<td class="insight-col">{}</td>'
-                '<td class="apply-col">{}</td></tr>'
-            ).format(rc, day, icon, day,
-                     passage if passage else "\u2014",
-                     insight if insight else "\u2014",
-                     application if application else "\u2014")
-        
-        completed_days = sum(1 for d in week_days if study.get("daily", {}).get(d, {}).get("completed", False))
-        completed_pct = int((completed_days / 7) * 100) if completed_days > 0 else 0
-        
         # Build categories HTML
         categories_html = self._build_categories_html(active_phrases, learned_list)
         
@@ -979,7 +938,7 @@ class BalanceApp:
             with open(template_path, "r", encoding="utf-8") as f:
                 html = f.read()
         except:
-            return "<html><body><h1>Template not found. Run: python3 write_final.py</h1></body></html>"
+            return "<html><body><h1>Template not found.</h1></body></html>"
         
         html = html.replace("LANG_FLAG", lang_flag)
         html = html.replace("LANG_DISPLAY", lang_display)
@@ -989,21 +948,17 @@ class BalanceApp:
         html = html.replace("LEARNED_COUNT", str(learned_count))
         html = html.replace("TO_LEARN", str(to_learn))
         html = html.replace("STREAK", str(streak))
-        html = html.replace("DAILY_TEXT", self.daily_text or "Isaiah 58-59 \u2014 This week's Bible reading")
+        self._set_current_chapter()
+        html = html.replace("DAILY_TEXT", self.daily_text or "1")
         html = html.replace("CATEGORIES_HTML", categories_html)
-        html = html.replace("WEEK_START", study.get("week_start", "2026-05-04"))
-        html = html.replace("WEEK_END", study.get("week_end", "2026-05-10"))
-        html = html.replace("COMPLETED_DAYS", str(completed_days))
-        html = html.replace("COMPLETED_PCT", str(completed_pct))
-        html = html.replace("STUDY_ROWS", study_rows)
         
-        # CF Book integration
+        # CF Book integration (sole study source)
         cf = self.cf_progress
         chapters = self.cf_chapters
         curr = cf.get("current_chapter", 1)
         cyc = cf.get("cycle_day", 0)
         ch = chapters[curr - 1]
-        cycle_labels = ["Read", "4Q Review Day 1", "4Q Review Day 2", "4Q Review Day 3", "4Q Review Day 4"]
+        cycle_labels = ["Read", "Meditate Day 1", "Meditate Day 2", "Meditate Day 3", "Meditate Day 4"]
         
         html = html.replace("CF_CURRENT_CHAPTER", str(curr))
         html = html.replace("CF_TOTAL_CHAPTERS", str(len(chapters)))
@@ -1013,8 +968,9 @@ class BalanceApp:
         html = html.replace("CF_CYCLE_LABEL", cycle_labels[cyc])
         html = html.replace("CF_CHAPTER_URL", ch["url"])
         html = html.replace("CF_COMPLETED", str(len(cf.get("completed_chapters", []))))
+        html = html.replace("CF_TOTAL_WEEKS", str(len(chapters)))
         
-        # Build CF daily table rows
+        # Build CF daily table rows (Mon-Fri)
         cf_week_days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
         cf_rows = ""
         for d in cf_week_days:
